@@ -29,9 +29,9 @@
         "@types/yargs": "17.0.35",
         "@willbooster/babel-configs": "2.5.1",
         "@willbooster/oxlint-config": "1.4.9",
-        "@willbooster/wb": "24.3.6",
+        "@willbooster/wb": "24.4.1",
         "babel-plugin-transform-remove-console": "6.9.4",
-        "build-ts": "21.0.41",
+        "build-ts": "21.0.42",
         "lefthook": "2.2.4",
         "oxlint": "1.96.0",
         "oxlint-tsgolint": "7.0.2009",
@@ -570,7 +570,7 @@
 
     "@willbooster/shared-lib-node": ["@willbooster/shared-lib-node@13.10.2", "", { "dependencies": { "@types/yargs": "17.0.35", "dotenv-expand": "13.0.0", "fast-glob": "3.3.3" } }, "sha512-12ViEHq4KyVjHSwBHGQGyLYT6uJ6ADfkOM85UrnY4Ywxc4xMThkALLZp4JEiejv6uPOsxWtG6IX6yaa3uaxn0A=="],
 
-    "@willbooster/wb": ["@willbooster/wb@24.3.6", "", { "dependencies": { "@textlint-rule/textlint-rule-no-invalid-control-character": "3.0.0", "@textlint/kernel": "16.1.3", "@textlint/module-interop": "16.1.3", "@textlint/textlint-plugin-markdown": "16.1.3", "chalk": "6.0.1", "code-gauge": "13.1.0", "dotenv": "18.0.10", "dotenv-expand": "13.0.0", "fast-glob": "3.3.3", "fastest-levenshtein": "1.0.16", "globby": "16.2.4", "jsonc-parser": "3.3.1", "semver": "7.8.6", "smol-toml": "1.9.1", "textlint-filter-rule-node-types": "1.1.0", "textlint-rule-ja-space-between-half-and-full-width": "3.1.0", "textlint-rule-no-zero-width-spaces": "1.0.2", "yaml": "2.9.1", "yargs": "18.2.0", "zod": "4.6.7" }, "bin": { "wb": "bin/index.js" } }, "sha512-PQiLKiDieWCyJ/z+33RYpdbfBrsyM9/3UAbc7chIfBIj/FeIIxVFHsndo1XYyog/xk71d3zc43sx+wQShEhH/A=="],
+    "@willbooster/wb": ["@willbooster/wb@24.4.1", "", { "dependencies": { "@textlint-rule/textlint-rule-no-invalid-control-character": "3.0.0", "@textlint/kernel": "16.1.3", "@textlint/module-interop": "16.1.3", "@textlint/textlint-plugin-markdown": "16.1.3", "chalk": "6.0.1", "code-gauge": "13.1.0", "dotenv": "18.0.10", "dotenv-expand": "13.0.0", "fast-glob": "3.3.3", "fastest-levenshtein": "1.0.16", "globby": "16.2.4", "jsonc-parser": "3.3.1", "semver": "7.8.6", "smol-toml": "1.9.1", "textlint-filter-rule-node-types": "1.1.0", "textlint-rule-ja-space-between-half-and-full-width": "3.1.0", "textlint-rule-no-zero-width-spaces": "1.0.2", "yaml": "2.9.1", "yargs": "18.2.0", "zod": "4.6.7" }, "bin": { "wb": "bin/index.js" } }, "sha512-9Dvfw+82MmvtTLv4+/JIHQtvNx6ht5Yl93XplkzEywRJ2liUjuaND1fDrgYAaGXcC9ZgZWSp4zbfZ1TyaAD6TA=="],
 
     "agent-base": ["agent-base@9.0.0", "", {}, "sha512-TQf59BsZnytt8GdJKLPfUZ54g/iaUL2OWDSFCCvMOhsHduDQxO8xC4PNeyIkVcA5KwL2phPSv0douC0fgWzmnA=="],
 
@@ -612,7 +612,7 @@
 
     "browserslist": ["browserslist@4.28.7", "", { "dependencies": { "baseline-browser-mapping": "^2.10.44", "caniuse-lite": "^1.0.30001806", "electron-to-chromium": "^1.5.393", "node-releases": "^2.0.51", "update-browserslist-db": "^1.2.3" }, "bin": { "browserslist": "cli.js" } }, "sha512-JxV13hNrFxqjOc8alRbq9dK1MM79NEXYpma2B2J4wAtpWS5zIEIKqWPGCl7N4o7Uc7B7itylh7SuDujATRyyTw=="],
 
-    "build-ts": ["build-ts@21.0.41", "", { "dependencies": { "@babel/core": "8.1.4", "@babel/plugin-proposal-decorators": "8.0.2", "@babel/preset-typescript": "8.0.7", "@willbooster/shared-lib-node": "13.10.2", "rolldown": "1.3.4", "signal-exit": "4.1.0", "tsx": "4.23.15", "typescript": "7.0.2", "yargs": "18.2.0" }, "bin": { "build-ts": "bin/index.js" } }, "sha512-LR2mkuuaEpG9TSStocyN/08445AZ/bOV8ZjcfDmrAhjqsxQXO0JblzyMuCclSUfwiV4y++GuYa0oeWqIwE3YKw=="],
+    "build-ts": ["build-ts@21.0.42", "", { "dependencies": { "@babel/core": "8.1.4", "@babel/plugin-proposal-decorators": "8.0.2", "@babel/preset-typescript": "8.0.7", "@willbooster/shared-lib-node": "13.10.2", "rolldown": "1.3.4", "signal-exit": "4.1.0", "tsx": "4.23.15", "typescript": "7.0.2", "yargs": "18.2.0" }, "bin": { "build-ts": "bin/index.js" } }, "sha512-RlSE1YXMjJrk1jFw8o1qNk8eBtwb9A7eatY/qrP0ci/R0Bgz/qPcb8U1MmxgoZCjfFsgvqLlHT+F3x7VHLohFA=="],
 
     "bun-types": ["bun-types@1.4.5", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="],
 
