@@ -1,15 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>WillBooster/willbooster-configs:renovate.jsonc"],
-  "packageRules": [
-    // 8.0.0: Version 8 removes the default export and _parse API required by execa 8 and 9 in the release tooling; adapting those dependencies would require a patch. See https://github.com/moxystudio/node-cross-spawn/releases/tag/v8.0.0. The command lookup regression in https://github.com/moxystudio/node-cross-spawn/pull/217 has no newer published fix.
-    {
-      "enabled": false,
-      "matchDepNames": ["cross-spawn"],
-      "matchJsonata": [
-        "$matchRegexOrGlob(newVersion, '/^v?(8[.]0[.]0)$/')",
-        "newValue != currentValue and $matchRegexOrGlob(newValue, '/^[~^=<>]*v?(8[.]0[.]0)$/')",
-      ],
-    },
-  ],
 }
