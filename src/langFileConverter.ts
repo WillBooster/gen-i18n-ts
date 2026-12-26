@@ -19,14 +19,20 @@ export function toLangObj(lang: string, langFilePath: string): unknown {
 }
 
 function parseYamlCatalog(content: string): unknown {
-  // Locale keys are API names. Even a YAML 1.1 directive must not turn yes/no into booleans.
-  const document = parseDocument(content, { schema: 'core', merge: false, stringKeys: true, resolveKnownTags: false });
+  const document = parseDocument(content, { schema: 'core', merge: false, resolveKnownTags: false });
   const problem = document.errors[0] ?? document.warnings[0];
   if (problem) throw problem;
 
   // The parser multiplies reference counts along a chain, so a shared dialog referencing
   // a shared label can exceed the default limit even in a catalog with only 50 screens.
-  return document.toJS({ maxAliasCount: 10_000 });
+  return document.toJS({ maxAliasCount: 10_000, mapAsMap: true, reviver: toTranslationObject });
+}
+
+function toTranslationObject(_key: unknown, value: unknown): unknown {
+  if (!(value instanceof Map)) return value;
+  const object: Record<string, unknown> = Object.fromEntries(value);
+  if (Object.keys(object).length !== value.size) throw new Error('Duplicate translation key');
+  return object;
 }
 
 export function toTypeObj(lang: string, langObj: unknown): BaseType {
