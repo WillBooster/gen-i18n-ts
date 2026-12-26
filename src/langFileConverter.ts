@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { parseDocument } from '@willbooster/yaml';
+import { type Document, isAlias, isScalar, parseDocument, visit } from '@willbooster/yaml';
 
 import { ErrorMessages, VARIABLE_REGEX } from './constants.js';
 import type { BaseType } from './types.js';
@@ -23,16 +23,34 @@ function parseYamlCatalog(content: string): unknown {
   const problem = document.errors[0] ?? document.warnings[0];
   if (problem) throw problem;
 
-  // The parser multiplies reference counts along a chain, so a shared dialog referencing
-  // a shared label can exceed the default limit even in a catalog with only 50 screens.
-  return document.toJS({ maxAliasCount: 10_000, mapAsMap: true, reviver: toTranslationObject });
+  validateYamlKeys(document);
+
+  // Count expanded nodes, not the product of unrelated references to a common label.
+  let remaining = Math.max(100_000, content.length);
+  return document.toJS({
+    mapAsMap: true,
+    maxAliasCount: -1,
+    reviver(_key, value: unknown) {
+      if (--remaining < 0) throw new Error('Excessive translation catalog expansion');
+      return value instanceof Map ? Object.fromEntries(value) : value;
+    },
+  });
 }
 
-function toTranslationObject(_key: unknown, value: unknown): unknown {
-  if (!(value instanceof Map)) return value;
-  const object: Record<string, unknown> = Object.fromEntries(value);
-  if (Object.keys(object).length !== value.size) throw new Error('Duplicate translation key');
-  return object;
+function validateYamlKeys(document: Document): void {
+  // Check names before Map insertion can discard equivalent keys such as .nan and .NaN.
+  visit(document, {
+    Map(_, map) {
+      const names = new Set<string>();
+      for (const { key } of map.items) {
+        const scalar = isAlias(key) ? key.resolve(document) : key;
+        if (!isScalar(scalar)) throw new Error('Expected a scalar translation key');
+        const name = String(scalar.value);
+        if (names.has(name)) throw new Error(`Duplicate translation key: ${name}`);
+        names.add(name);
+      }
+    },
+  });
 }
 
 export function toTypeObj(lang: string, langObj: unknown): BaseType {
