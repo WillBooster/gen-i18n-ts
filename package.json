@@ -39,7 +39,7 @@
     "verify-full": "bun wb verify --full"
   },
   "dependencies": {
-    "@willbooster/yaml": "1.0.2",
+    "@willbooster/yaml": "1.1.0",
     "yargs": "18.2.1"
   },
   "devDependencies": {
