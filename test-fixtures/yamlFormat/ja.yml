@@ -1,3 +1,6 @@
+status:
+  null: 未設定
+  yes: はい
 okButtonName: 完了
 welcome: こんにちは、${userName}さん
 pages:
