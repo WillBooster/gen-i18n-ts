@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { type Document, isAlias, isMap, isScalar, parseDocument, visit } from '@willbooster/yaml';
+import { type Document, isAlias, isMap, isScalar, parseDocument, type ScalarTag, visit } from '@willbooster/yaml';
 
 import { ErrorMessages, VARIABLE_REGEX } from './constants.js';
 import type { BaseType } from './types.js';
@@ -19,7 +19,19 @@ export function toLangObj(lang: string, langFilePath: string): unknown {
 }
 
 function parseYamlCatalog(content: string): unknown {
-  const document = parseDocument(content, { schema: 'core', merge: false, resolveKnownTags: false });
+  const document = parseDocument(content, {
+    schema: 'core',
+    merge: false,
+    resolveKnownTags: false,
+    customTags(tags) {
+      const core = tags.filter((tag): tag is ScalarTag => typeof tag !== 'string' && !tag.collection);
+      return [
+        ...tags,
+        explicitNumberTag(core, 'float', /^[-+]?\d+$/u),
+        explicitNumberTag(core, 'int', /^[-+]?0(?:b[01]+|o[0-7]+|x[\da-fA-F]+)$/u),
+      ];
+    },
+  });
   const problem = document.errors[0] ?? document.warnings[0];
   if (problem) throw problem;
 
@@ -35,6 +47,20 @@ function parseYamlCatalog(content: string): unknown {
       return value instanceof Map ? Object.fromEntries(value) : value;
     },
   });
+}
+
+// Permit explicit !!float 5 and !!int 0b10 keys without changing the meaning of untagged strings.
+function explicitNumberTag(core: ScalarTag[], kind: string, extra: RegExp): ScalarTag {
+  const tag = `tag:yaml.org,2002:${kind}`;
+  return {
+    tag,
+    resolve(value, onError, options) {
+      const rule = core.find((t) => t.tag === tag && t.test?.test(value));
+      if (rule) return rule.resolve(value, onError, options);
+      if (!extra.test(value)) return onError(`Invalid ${kind}: ${value}`);
+      return (value.startsWith('-') ? -1 : 1) * Number(value.replace(/^[-+]/u, ''));
+    },
+  };
 }
 
 function validateYamlKeys(document: Document): void {
