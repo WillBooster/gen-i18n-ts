@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { parseStringKeyedTree } from '@willbooster/yaml';
+import { parseStringKeyedTreePreservingOverflow } from '@willbooster/yaml';
 
 import { ErrorMessages, VARIABLE_REGEX } from './constants.js';
 import type { BaseType } from './types.js';
@@ -13,7 +13,9 @@ export const LANG_FILE_EXTENSIONS = ['.json', '.yaml', '.yml'];
 export function toLangObj(lang: string, langFilePath: string): unknown {
   const fileContent = fs.readFileSync(langFilePath, { encoding: 'utf8' });
   const langObj: unknown =
-    path.extname(langFilePath) === '.json' ? JSON.parse(fileContent) : parseStringKeyedTree(fileContent);
+    path.extname(langFilePath) === '.json'
+      ? JSON.parse(fileContent)
+      : parseStringKeyedTreePreservingOverflow(fileContent);
   validateLangObj(lang, langObj);
   return langObj;
 }
