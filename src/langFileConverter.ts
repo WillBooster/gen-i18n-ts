@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { type Document, isAlias, isScalar, parseDocument, visit } from '@willbooster/yaml';
+import { type Document, isAlias, isMap, isScalar, parseDocument, visit } from '@willbooster/yaml';
 
 import { ErrorMessages, VARIABLE_REGEX } from './constants.js';
 import type { BaseType } from './types.js';
@@ -38,17 +38,21 @@ function parseYamlCatalog(content: string): unknown {
 }
 
 function validateYamlKeys(document: Document): void {
-  // Check names before Map insertion can discard equivalent keys such as .nan and .NaN.
+  const anchors = new Map<string, unknown>();
+  const keys = new Map<object, Set<string>>();
   visit(document, {
-    Map(_, map) {
-      const names = new Set<string>();
-      for (const { key } of map.items) {
-        const scalar = isAlias(key) ? key.resolve(document) : key;
-        if (!isScalar(scalar)) throw new Error('Expected a scalar translation key');
-        const name = String(scalar.value);
-        if (names.has(name)) throw new Error(`Duplicate translation key: ${name}`);
-        names.add(name);
-      }
+    Node(key, node, path) {
+      // A later anchor may reuse a name. Resolve each key with the anchors seen so far.
+      if (node.anchor) anchors.set(node.anchor, node);
+      if (key !== 'key') return;
+      const mapping = path.at(-2);
+      const scalar = isAlias(node) ? anchors.get(node.source) : node;
+      if (!isMap(mapping) || !isScalar(scalar)) throw new Error('Expected a scalar translation key');
+      const name = String(scalar.value);
+      const names = keys.get(mapping) ?? new Set<string>();
+      if (names.has(name)) throw new Error(`Duplicate translation key: ${name}`);
+      names.add(name);
+      keys.set(mapping, names);
     },
   });
 }
