@@ -20,6 +20,8 @@ test('yaml format', () => {
   expect(i18n.pages.help()).toBe('Help');
 
   changeLanguageByCode('ja');
+  expect(i18n.status.null()).toBe('未設定');
+  expect(i18n.status.yes()).toBe('はい');
   expect(i18n.okButtonName()).toBe('完了');
   expect(i18n.welcome({ userName: '太郎' })).toBe('こんにちは、太郎さん');
   expect(i18n.pages.user({ userName: '太郎' })).toBe('太郎さんのページ');
