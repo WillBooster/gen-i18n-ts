@@ -1,3 +1,8 @@
+%YAML 1.1
+---
+status:
+  null: Unset
+  yes: Yes
 okButtonName: Done
 welcome: Hi, ${userName}
 pages:

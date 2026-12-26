@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { parse } from '@willbooster/yaml';
+import { parseDocument, visit } from '@willbooster/yaml';
 
 import { ErrorMessages, VARIABLE_REGEX } from './constants.js';
 import type { BaseType } from './types.js';
@@ -12,9 +12,26 @@ export const LANG_FILE_EXTENSIONS = ['.json', '.yaml', '.yml'];
 
 export function toLangObj(lang: string, langFilePath: string): unknown {
   const fileContent = fs.readFileSync(langFilePath, { encoding: 'utf8' });
-  const langObj: unknown = path.extname(langFilePath) === '.json' ? JSON.parse(fileContent) : parse(fileContent);
+  const langObj: unknown =
+    path.extname(langFilePath) === '.json' ? JSON.parse(fileContent) : parseYamlCatalog(fileContent);
   validateLangObj(lang, langObj);
   return langObj;
+}
+
+function parseYamlCatalog(content: string): unknown {
+  // Locale keys are API names. Even a YAML 1.1 directive must not turn yes/no into booleans.
+  const document = parseDocument(content, { schema: 'core', merge: false, stringKeys: true, resolveKnownTags: false });
+  const problem = document.errors[0] ?? document.warnings[0];
+  if (problem) throw problem;
+
+  // Allow one direct reference per alias, plus the anchor itself, while bounding nested expansion.
+  let aliases = 0;
+  visit(document, {
+    Alias() {
+      aliases++;
+    },
+  });
+  return document.toJS({ maxAliasCount: Math.max(100, aliases + 1) });
 }
 
 export function toTypeObj(lang: string, langObj: unknown): BaseType {

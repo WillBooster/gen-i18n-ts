@@ -12,6 +12,8 @@ test('yaml format', () => {
 
   const { changeLanguageByCode, i18n } = require('../../temp/yamlFormatI18n.ts');
 
+  expect(i18n.status.null()).toBe('Unset');
+  expect(i18n.status.yes()).toBe('Yes');
   expect(i18n.okButtonName()).toBe('Done');
   expect(i18n.welcome({ userName: 'Taro' })).toBe('Hi, Taro');
   expect(i18n.pages.user({ userName: 'Taro' })).toBe("Taro's page");
