@@ -56,7 +56,7 @@
     "@tsconfig/bun": "1.0.12",
     "@tsconfig/node-lts": "26.0.1",
     "@tsconfig/node-ts": "23.6.5",
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "@types/js-yaml": "4.0.9",
     "@types/node": "26.6.12",
     "@types/yargs": "17.0.35",
