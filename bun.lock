@@ -5,7 +5,7 @@
     "": {
       "name": "gen-i18n-ts",
       "dependencies": {
-        "js-yaml": "5.6.0",
+        "@willbooster/yaml": "1.0.2",
         "yargs": "18.2.1",
       },
       "devDependencies": {
@@ -23,7 +23,6 @@
         "@tsconfig/node-lts": "26.0.1",
         "@tsconfig/node-ts": "23.6.5",
         "@types/bun": "1.5.0",
-        "@types/js-yaml": "4.0.9",
         "@types/node": "26.6.12",
         "@types/yargs": "17.0.35",
         "@willbooster/babel-configs": "2.5.1",
@@ -482,8 +481,6 @@
 
     "@types/gensync": ["@types/gensync@1.0.5", "", {}, "sha512-MbsRCT7mTikHwKZ0X+LVUTLRrZZRLipTuXEO9qOYO+zmjMVk81axyClMROf6uoPD9MRVu46bx8zoR0Ad9q3NAg=="],
 
-    "@types/js-yaml": ["@types/js-yaml@4.0.9", "", {}, "sha512-k4MGaQl5TGo/iipqb2UDG2UwjXziSWkh0uysQelTlJpX1qGlpUZYm8PnO4DxG1qBomtJUdYJ6qR6xdIah10JLg=="],
-
     "@types/jsesc": ["@types/jsesc@3.0.3", "", {}, "sha512-YZZ9ZOAiiSVC6KApWd/fTCDTdTOOMiRU4Lq3/VSmXNPse8IvCVOn5kYRRLu900Ub1lTPurVZFI5unEqLDJR7wg=="],
 
     "@types/node": ["@types/node@26.6.12", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg=="],
@@ -547,6 +544,8 @@
     "@willbooster/shared-lib-node": ["@willbooster/shared-lib-node@13.10.3", "", { "dependencies": { "@types/yargs": "17.0.35", "dotenv-expand": "13.0.0", "fast-glob": "3.3.3" } }, "sha512-GU8f5gSpPBJFyKfE++VET56aKSTCMXdq2VJXItqOaiTMtAa88O5NNJA+0ioNIhJgL6c/1fjhUQ312nPHrx+khQ=="],
 
     "@willbooster/wb": ["@willbooster/wb@24.6.0", "", { "dependencies": { "@textlint-rule/textlint-rule-no-invalid-control-character": "3.0.0", "@textlint/kernel": "16.1.4", "@textlint/module-interop": "16.1.4", "@textlint/textlint-plugin-markdown": "16.1.4", "chalk": "6.0.1", "code-gauge": "13.1.5", "dotenv": "18.0.10", "dotenv-expand": "13.0.0", "fast-glob": "3.3.3", "fastest-levenshtein": "1.0.16", "globby": "17.0.0", "jsonc-parser": "3.3.1", "semver": "7.8.6", "smol-toml": "1.9.1", "textlint-filter-rule-node-types": "1.1.0", "textlint-rule-ja-space-between-half-and-full-width": "3.1.0", "textlint-rule-no-zero-width-spaces": "1.0.2", "yaml": "2.9.1", "yargs": "18.2.1", "zod": "4.6.7" }, "bin": { "wb": "bin/index.js" } }, "sha512-W1SeJtkztKPaisIP2byf5Wr8DaQki8dKwx3oFeaRSHr2UapgmVrxCbqLcTB+HseZpXlf01QoZqJQxr05dgHBYg=="],
+
+    "@willbooster/yaml": ["@willbooster/yaml@1.0.2", "", {}, "sha512-U4rkwrB9dL8yIqNQ3k8EfnafLpYpkWgI+E+VXwY4lWtGJhyAI7UC+7ltoprDxX/38I9Oguvci7JWSpMBXgfqrA=="],
 
     "agent-base": ["agent-base@9.0.0", "", {}, "sha512-TQf59BsZnytt8GdJKLPfUZ54g/iaUL2OWDSFCCvMOhsHduDQxO8xC4PNeyIkVcA5KwL2phPSv0douC0fgWzmnA=="],
 
