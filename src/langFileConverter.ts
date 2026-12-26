@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { parseDocument, visit } from '@willbooster/yaml';
+import { parseDocument } from '@willbooster/yaml';
 
 import { ErrorMessages, VARIABLE_REGEX } from './constants.js';
 import type { BaseType } from './types.js';
@@ -24,14 +24,9 @@ function parseYamlCatalog(content: string): unknown {
   const problem = document.errors[0] ?? document.warnings[0];
   if (problem) throw problem;
 
-  // Allow one direct reference per alias, plus the anchor itself, while bounding nested expansion.
-  let aliases = 0;
-  visit(document, {
-    Alias() {
-      aliases++;
-    },
-  });
-  return document.toJS({ maxAliasCount: Math.max(100, aliases + 1) });
+  // The parser multiplies reference counts along a chain, so a shared dialog referencing
+  // a shared label can exceed the default limit even in a catalog with only 50 screens.
+  return document.toJS({ maxAliasCount: 10_000 });
 }
 
 export function toTypeObj(lang: string, langObj: unknown): BaseType {
