@@ -39,8 +39,8 @@
     "verify-full": "bun wb verify --full"
   },
   "dependencies": {
-    "@willbooster/yaml": "1.2.2",
-    "yargs": "18.2.1"
+    "@willbooster/args": "1.1.1",
+    "@willbooster/yaml": "1.2.2"
   },
   "devDependencies": {
     "@babel/core": "8.1.9",
@@ -58,7 +58,6 @@
     "@tsconfig/node-ts": "23.6.5",
     "@types/bun": "1.5.0",
     "@types/node": "26.6.12",
-    "@types/yargs": "17.0.35",
     "@willbooster/babel-configs": "2.5.1",
     "@willbooster/oxlint-config": "1.4.9",
     "@willbooster/wb": "25.2.0",

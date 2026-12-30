@@ -1,8 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { hideBin } from 'yargs/helpers';
-import yargs from 'yargs/yargs';
+import { parseOrExit } from '@willbooster/args';
 
 import { generate, generateNextHelper, generateNextServerHelper } from './codeGenerator.js';
 import { ErrorMessages, InfoMessages } from './constants.js';
@@ -10,46 +9,45 @@ import { LANG_FILE_EXTENSIONS, toLangObj, toTypeObj } from './langFileConverter.
 import { analyze } from './objectAnalyzer.js';
 
 export async function cli(): Promise<void> {
-  const { defaultLang, global, inputDir, next, outfile, watch } = await yargs(hideBin(process.argv))
-    .scriptName('gen-i18n-ts')
-    .options({
+  const { defaultLang, global, inputDir, next, outfile, watch } = parseOrExit({
+    name: 'gen-i18n-ts',
+    version: getVersion(),
+    options: {
       inputDir: {
         type: 'string',
         alias: 'i',
-        describe: 'A path to input directory',
-        demandOption: true,
+        description: 'A path to input directory',
+        required: true,
       },
       outfile: {
         type: 'string',
         alias: 'o',
-        describe: 'A path to output file',
-        demandOption: true,
+        description: 'A path to output file',
+        required: true,
       },
       defaultLang: {
         type: 'string',
         alias: 'd',
-        describe: 'A name of a default language',
-        demandOption: true,
+        description: 'A name of a default language',
+        required: true,
       },
       watch: {
         type: 'boolean',
         alias: 'w',
-        describe: 'Enable watch mode',
+        description: 'Enable watch mode',
       },
       global: {
         type: 'boolean',
         alias: 'g',
-        describe: 'Generate with global state (currentLanguage variable)',
+        description: 'Generate with global state (currentLanguage variable)',
         default: false,
       },
       next: {
         type: 'boolean',
-        describe: 'Generate Next.js client helpers. Defaults to auto-detecting Next.js from package.json.',
+        description: 'Generate Next.js client helpers. Defaults to auto-detecting Next.js from package.json.',
       },
-    })
-    .strict()
-    .version(getVersion())
-    .help().argv;
+    },
+  });
 
   await genI18ts(inputDir, outfile, defaultLang, global, next);
   if (watch) {
