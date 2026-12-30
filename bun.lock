@@ -5,7 +5,7 @@
     "": {
       "name": "gen-i18n-ts",
       "dependencies": {
-        "@willbooster/args": "1.1.0",
+        "@willbooster/args": "1.1.1",
         "@willbooster/yaml": "1.2.2",
       },
       "devDependencies": {
@@ -536,7 +536,7 @@
 
     "@vitest/spy": ["@vitest/spy@5.1.2", "", {}, "sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA=="],
 
-    "@willbooster/args": ["@willbooster/args@1.1.0", "", {}, "sha512-Iar+DlpdBs8dvQvZRHfqpDFQI17FEXrhASuzSsOFLkcH84siE14KhHtWnqYOG3txQGzTkMyyHgJa1o7t2m3xig=="],
+    "@willbooster/args": ["@willbooster/args@1.1.1", "", {}, "sha512-13O0nZnFLlyRZdxDxfq6MwjB9Uds50yBGX5qeTy3VCTN8/FPimWqXoGkbsVeFZ2jW2r0K/wuSQNN6XB58FCIZg=="],
 
     "@willbooster/babel-configs": ["@willbooster/babel-configs@2.5.1", "", { "peerDependencies": { "@babel/core": ">=7", "@babel/plugin-proposal-class-properties": ">=7", "@babel/plugin-proposal-numeric-separator": ">=7", "@babel/preset-env": ">=7", "@babel/preset-react": ">=7", "@babel/preset-typescript": ">=7", "babel-plugin-transform-remove-console": ">=6", "core-js": ">=3" }, "optionalPeers": ["@babel/preset-react", "core-js"] }, "sha512-XYGQm2bpk3iyBIJOJ5LIyuGPZiPDU+CkR+4SvyjtO+OJMsplT+//f2x+RKHC08cpBeh4WO54UC1yI3DD1njVzg=="],
 
