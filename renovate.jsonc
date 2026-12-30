@@ -1,4 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>WillBooster/willbooster-configs:renovate.jsonc"],
+  "packageRules": [
+    {
+      "description": "Release gen-i18n-ts when @willbooster/args changes, because the published CLI contains it although it is a development dependency",
+      "matchPackageNames": ["@willbooster/args"],
+      "semanticCommitType": "fix",
+      "groupName": "bundled packages",
+      "groupSlug": "bundled-packages",
+    },
+  ],
 }

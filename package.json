@@ -24,7 +24,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "build": "build-ts app",
+    "build": "build-ts app && bun scripts/writeNotices.ts",
     "cleanup": "bun wb lint --fix --format",
     "format": "bun wb lint --format",
     "lint": "bun wb lint",
@@ -39,7 +39,6 @@
     "verify-full": "bun wb verify --full"
   },
   "dependencies": {
-    "@willbooster/args": "1.1.1",
     "@willbooster/yaml": "1.2.2"
   },
   "devDependencies": {
@@ -58,11 +57,12 @@
     "@tsconfig/node-ts": "23.6.5",
     "@types/bun": "1.5.0",
     "@types/node": "26.6.12",
+    "@willbooster/args": "1.1.2",
     "@willbooster/babel-configs": "2.5.1",
     "@willbooster/oxlint-config": "1.4.9",
     "@willbooster/wb": "25.2.0",
     "babel-plugin-transform-remove-console": "6.9.4",
-    "build-ts": "21.0.49",
+    "build-ts": "21.0.50",
     "lefthook": "2.3.3",
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
