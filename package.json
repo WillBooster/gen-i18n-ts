@@ -50,7 +50,6 @@
     "@babel/preset-typescript": "8.1.8",
     "@semantic-release/commit-analyzer": "14.0.0",
     "@semantic-release/github": "13.0.2",
-    "@semantic-release/npm": "14.0.1",
     "@semantic-release/release-notes-generator": "15.0.1",
     "@tsconfig/bun": "1.0.12",
     "@tsconfig/node-lts": "26.0.1",
@@ -60,7 +59,7 @@
     "@willbooster/args": "1.1.2",
     "@willbooster/babel-configs": "2.5.1",
     "@willbooster/oxlint-config": "1.4.9",
-    "@willbooster/wb": "25.2.0",
+    "@willbooster/wb": "26.0.2",
     "babel-plugin-transform-remove-console": "6.9.4",
     "build-ts": "21.0.50",
     "lefthook": "2.3.3",
@@ -68,6 +67,9 @@
     "oxlint-tsgolint": "7.1.2000",
     "semantic-release": "26.0.3",
     "vitest": "5.1.2"
+  },
+  "overrides": {
+    "@semantic-release/npm": "npm:@willbooster/wb@26.0.2"
   },
   "engines": {
     "node": ">=24"
