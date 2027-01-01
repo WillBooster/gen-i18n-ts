@@ -59,9 +59,9 @@
     "@willbooster/args": "1.1.2",
     "@willbooster/babel-configs": "2.5.1",
     "@willbooster/oxlint-config": "1.4.9",
-    "@willbooster/wb": "26.0.2",
+    "@willbooster/wb": "26.1.0",
     "babel-plugin-transform-remove-console": "6.9.4",
-    "build-ts": "21.0.50",
+    "build-ts": "22.0.1",
     "lefthook": "2.3.3",
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
@@ -69,7 +69,7 @@
     "vitest": "5.1.2"
   },
   "overrides": {
-    "@semantic-release/npm": "npm:@willbooster/wb@26.0.2"
+    "@semantic-release/npm": "npm:@willbooster/wb@26.1.0"
   },
   "engines": {
     "node": ">=24"

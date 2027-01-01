@@ -3,6 +3,7 @@ name: Release
   push:
     branches:
       - main
+  workflow_dispatch: null
 concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: false
