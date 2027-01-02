@@ -5,7 +5,7 @@
     "": {
       "name": "gen-i18n-ts",
       "dependencies": {
-        "@willbooster/yaml": "1.2.2",
+        "@willbooster/yaml": "1.2.3",
       },
       "devDependencies": {
         "@babel/core": "8.1.9",
@@ -27,7 +27,7 @@
         "@willbooster/oxlint-config": "1.4.9",
         "@willbooster/wb": "26.1.0",
         "babel-plugin-transform-remove-console": "6.9.4",
-        "build-ts": "22.0.1",
+        "build-ts": "22.0.2",
         "lefthook": "2.3.3",
         "oxlint": "1.99.0",
         "oxlint-tsgolint": "7.1.2000",
@@ -502,11 +502,11 @@
 
     "@willbooster/shared-lib": ["@willbooster/shared-lib@10.18.0", "", {}, "sha512-R3wgsiueBaFvWU/uj8JXCvq3nkRQPfsb7j2ShZlkgAHYodiOBQt13kXuj/kDiEI9YJTdn9b0UvchuV3JBootOw=="],
 
-    "@willbooster/shared-lib-node": ["@willbooster/shared-lib-node@14.0.0", "", { "dependencies": { "fast-glob": "3.3.3" } }, "sha512-/FUBEo4ihLBR58CG4de2q35GCfLGqAasuPohbMO+tAZEYh3yf6KAB1ICQnT9f22LHhc3Id6wZEC22SDiXsU9og=="],
+    "@willbooster/shared-lib-node": ["@willbooster/shared-lib-node@14.0.3", "", { "dependencies": { "fast-glob": "3.3.3" } }, "sha512-EgWEVlzPH4OoQEhrvVUDITdsc+HOayP7gcZWa4I3aCpK0PRTeaUtDDBKhLwRL4hms7xbWNHIkA3/qHq1b1v7aw=="],
 
     "@willbooster/wb": ["@willbooster/wb@26.1.0", "", { "dependencies": { "code-gauge": "15.0.2" }, "bin": { "wb": "bin/index.js" } }, "sha512-M37aupTAYpw+grrp63whE+ujxQ07oyPr2YQ3GwbAD/W4d3r5TQr6prxNYY5yNIW93npLnI4KezL86O7kWkLmpQ=="],
 
-    "@willbooster/yaml": ["@willbooster/yaml@1.2.2", "", {}, "sha512-igVgMMQy5lQzhleBbC/kKYN1Px3WziLICqEeY8tCoKlfwbbchiHa4YHOk6eO+6vd1QbIVu+gNQN04g5tedWPsA=="],
+    "@willbooster/yaml": ["@willbooster/yaml@1.2.3", "", {}, "sha512-SBBlRCZp49rqd5YgbUmkhW1wjXH4WLx1fOMxAGER+uQzhwrhRmNpuUo5/lY8nJRsn+q9BJ+hs/n8M98ahkuBFg=="],
 
     "agent-base": ["agent-base@9.0.0", "", {}, "sha512-TQf59BsZnytt8GdJKLPfUZ54g/iaUL2OWDSFCCvMOhsHduDQxO8xC4PNeyIkVcA5KwL2phPSv0douC0fgWzmnA=="],
 
@@ -540,7 +540,7 @@
 
     "browserslist": ["browserslist@4.29.6", "", { "dependencies": { "baseline-browser-mapping": "^2.11.37", "caniuse-lite": "^1.0.30001826", "electron-to-chromium": "^1.5.486", "node-releases": "^2.0.64", "update-browserslist-db": "^1.4.0" }, "bin": { "browserslist": "cli.js" } }, "sha512-CmVVIQ3RVc5HxYEc9X84GvxK/C8C1wH8TlKAiO7uTxF8PDwt7r8t9Qk3J9NkMOVzX5O/HbLv3yzxZg9HPrnI9w=="],
 
-    "build-ts": ["build-ts@22.0.1", "", { "dependencies": { "@babel/core": "8.1.9", "@babel/plugin-proposal-decorators": "8.1.7", "@babel/preset-typescript": "8.1.8", "@willbooster/shared-lib-node": "14.0.0", "rolldown": "1.5.1", "signal-exit": "4.1.0", "tsx": "4.23.16", "typescript": "7.1.2" }, "bin": { "build-ts": "bin/index.js" } }, "sha512-CEzFsZRKHcdcoQs2me0eICIF2kwdrpqUFCIHBcAubkfJrozgmMj8sRFFANraaSqBTbyLNHRboQUZ2r5so1P6Hw=="],
+    "build-ts": ["build-ts@22.0.2", "", { "dependencies": { "@babel/core": "8.1.9", "@babel/plugin-proposal-decorators": "8.1.7", "@babel/preset-typescript": "8.1.8", "@willbooster/shared-lib-node": "14.0.3", "rolldown": "1.5.1", "signal-exit": "4.1.0", "tsx": "4.23.16", "typescript": "7.1.2" }, "bin": { "build-ts": "bin/index.js" } }, "sha512-SlBS6oVDQ5LBvhnuyvSXl3LhYjpg0sTSCqKT6b7ii3wGjbnJBxQo3Hzf3sXEjNi+wqVCdFcPhA36ROl7RQxGBA=="],
 
     "bun-types": ["bun-types@1.5.0", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-HRxf3tNMrtEtkN0nxmBQYyMGxXufB67mFDxuDqxjvBsPsl7w1sdegPZbB7m8I57YhK+wMCNQt3yaKI4NFATr6w=="],
 
