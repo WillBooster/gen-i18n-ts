@@ -22,7 +22,7 @@
         "@tsconfig/node-ts": "23.6.5",
         "@types/bun": "1.5.0",
         "@types/node": "26.6.12",
-        "@willbooster/args": "1.1.2",
+        "@willbooster/args": "1.3.1",
         "@willbooster/babel-configs": "2.5.2",
         "@willbooster/oxlint-config": "1.4.9",
         "@willbooster/wb": "26.5.1",
@@ -494,7 +494,7 @@
 
     "@vitest/spy": ["@vitest/spy@5.1.2", "", {}, "sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA=="],
 
-    "@willbooster/args": ["@willbooster/args@1.1.2", "", {}, "sha512-OKi/xtV4ECCtnC660PSlAf5VouK+FraOMtwkPUcBW6sxvXE2ytDwFtPQUdcE+zl3qYCJhiSv35kTwD/Hd5OKyA=="],
+    "@willbooster/args": ["@willbooster/args@1.3.1", "", {}, "sha512-S4nKWCcGkcHSG0/cwt8vKTfpmBCcof722ksRizGzbKJGKvoLxZ6t2GUb/poVt55RL55GyT8iAyj7a7gnv96E2g=="],
 
     "@willbooster/babel-configs": ["@willbooster/babel-configs@2.5.2", "", { "peerDependencies": { "@babel/core": ">=7.7 <8", "@babel/plugin-proposal-class-properties": ">=7 <8", "@babel/plugin-proposal-numeric-separator": ">=7 <8", "@babel/preset-env": ">=7.9 <8", "@babel/preset-react": ">=7.9 <8", "@babel/preset-typescript": ">=7 <8", "babel-plugin-transform-remove-console": ">=6", "core-js": ">=3" }, "optionalPeers": ["@babel/preset-react", "core-js"] }, "sha512-hI35irAmnW6Ua0BVxmMTRN8xCXJ+UoPnY1w9YLki1NMGahd7IxnsiuBryqLnpLk/3ejECbyakS1MLmo6OHGjcw=="],
 
