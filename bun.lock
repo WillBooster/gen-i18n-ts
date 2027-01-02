@@ -23,7 +23,7 @@
         "@types/bun": "1.5.0",
         "@types/node": "26.6.12",
         "@willbooster/args": "1.1.2",
-        "@willbooster/babel-configs": "2.5.1",
+        "@willbooster/babel-configs": "2.5.2",
         "@willbooster/oxlint-config": "1.4.9",
         "@willbooster/wb": "26.1.0",
         "babel-plugin-transform-remove-console": "6.9.4",
@@ -496,7 +496,7 @@
 
     "@willbooster/args": ["@willbooster/args@1.1.2", "", {}, "sha512-OKi/xtV4ECCtnC660PSlAf5VouK+FraOMtwkPUcBW6sxvXE2ytDwFtPQUdcE+zl3qYCJhiSv35kTwD/Hd5OKyA=="],
 
-    "@willbooster/babel-configs": ["@willbooster/babel-configs@2.5.1", "", { "peerDependencies": { "@babel/core": ">=7", "@babel/plugin-proposal-class-properties": ">=7", "@babel/plugin-proposal-numeric-separator": ">=7", "@babel/preset-env": ">=7", "@babel/preset-react": ">=7", "@babel/preset-typescript": ">=7", "babel-plugin-transform-remove-console": ">=6", "core-js": ">=3" }, "optionalPeers": ["@babel/preset-react", "core-js"] }, "sha512-XYGQm2bpk3iyBIJOJ5LIyuGPZiPDU+CkR+4SvyjtO+OJMsplT+//f2x+RKHC08cpBeh4WO54UC1yI3DD1njVzg=="],
+    "@willbooster/babel-configs": ["@willbooster/babel-configs@2.5.2", "", { "peerDependencies": { "@babel/core": ">=7.7 <8", "@babel/plugin-proposal-class-properties": ">=7 <8", "@babel/plugin-proposal-numeric-separator": ">=7 <8", "@babel/preset-env": ">=7.9 <8", "@babel/preset-react": ">=7.9 <8", "@babel/preset-typescript": ">=7 <8", "babel-plugin-transform-remove-console": ">=6", "core-js": ">=3" }, "optionalPeers": ["@babel/preset-react", "core-js"] }, "sha512-hI35irAmnW6Ua0BVxmMTRN8xCXJ+UoPnY1w9YLki1NMGahd7IxnsiuBryqLnpLk/3ejECbyakS1MLmo6OHGjcw=="],
 
     "@willbooster/oxlint-config": ["@willbooster/oxlint-config@1.4.9", "", { "peerDependencies": { "oxlint": ">=1.60.0", "oxlint-tsgolint": ">=0.18.1" } }, "sha512-xqWuKdEzT4LqYc+WiK7g6sLGjvRj1iAb6CtYW1AA2qa6U1Sfa0rRFoSCJ7bBbrMxG+wS8IgKTJkz/FY/RrW1Iw=="],
 

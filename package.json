@@ -57,7 +57,7 @@
     "@types/bun": "1.5.0",
     "@types/node": "26.6.12",
     "@willbooster/args": "1.1.2",
-    "@willbooster/babel-configs": "2.5.1",
+    "@willbooster/babel-configs": "2.5.2",
     "@willbooster/oxlint-config": "1.4.9",
     "@willbooster/wb": "26.1.0",
     "babel-plugin-transform-remove-console": "6.9.4",
